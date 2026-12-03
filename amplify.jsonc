@@ -1,0 +1,4 @@
+{
+  "name": "cs450-event-manager-starter",
+  "spa_fallback": "/index.html"
+}
