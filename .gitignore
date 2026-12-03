@@ -7,6 +7,10 @@ node_modules/
 !.env.example
 .env.example
 
+# Generated Amplify backend outputs
+/amplify_outputs.json
+frontend/amplify_outputs.json
+
 # Logs and runtime output
 *.log
 logs/

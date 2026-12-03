@@ -2,6 +2,8 @@
 
 A full-stack event planning and RSVP application for organizing events, tracking attendance, and managing registrations.
 
+> **Hosted app:** the current frontend uses the AWS Amplify Gen 3 backend in `amplify/`. The legacy Express/Prisma services and Docker Compose setup below are retained as reference material; they are not used by the hosted frontend.
+
 ## Product overview
 This app helps organizers create events, invite attendees, manage RSVPs, and monitor capacity in one place. It is designed to model common event operations and real-world business rules.
 
@@ -30,12 +32,29 @@ This app helps organizers create events, invite attendees, manage RSVPs, and mon
 - attendance trend analytics
 
 ## Tech stack
-- Backend: Node.js, Express, TypeScript
+- Hosted backend: AWS Amplify Gen 3 (Cognito + Amplify Data)
 - Frontend: React + TypeScript
-- Database: PostgreSQL + Prisma
-- Tooling: Docker Compose
+- Legacy local backend: Node.js, Express, PostgreSQL, Prisma
+- Deployment: AWS Amplify Hosting
 
 ## Getting started
+
+### Deploy with AWS Amplify
+
+Connect this repository to the Amplify app `cs450-event-manager-starter` in
+`us-east-2` and deploy the `production` branch. The root `amplify.yml` deploys
+the Gen 3 authentication and data resources before building `frontend/`, then
+generates the frontend's ignored `amplify_outputs.json` from that backend.
+`amplify.jsonc` sets the app name and SPA fallback.
+
+The root `amplify/` directory defines Cognito email authentication and the
+`UserProfile`, `Event`, `Registration`, and `Invitation` data models. To test
+changes in a personal Amplify sandbox, install root dependencies with
+`npm ci`, then run `npm run sandbox -- --outputs-out-dir frontend` to place
+generated outputs where the Vite app loads them.
+
+The Docker Compose and direct Node instructions below describe the legacy
+standalone API, not the backend used by the deployed frontend.
 
 ### Prerequisites
 
